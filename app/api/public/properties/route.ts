@@ -11,10 +11,12 @@ export async function GET() {
       .eq("active", true)
       .order("project_name")
       .order("name");
-    if (error) throw new Error("public_properties_query_failed");
+
+    if (error) throw error;
+
     return apiSuccess(data ?? []);
-  } catch {
-    console.error("No fue posible obtener las proyectos públicas.");
-    return apiError("No fue posible cargar las proyectos. Intenta nuevamente.", 500);
+  } catch (error) {
+    console.error("No fue posible obtener los proyectos públicos.", error);
+    return apiError("No fue posible cargar los proyectos. Intenta nuevamente.", 500);
   }
 }
