@@ -48,6 +48,10 @@ export function formatChileDateInput(value: string | Date): string {
   return format(toZonedTime(new Date(value), CHILE_TIME_ZONE), "yyyy-MM-dd");
 }
 
+export function formatChileCalendarDateTime(value: string | Date): string {
+  return format(toZonedTime(new Date(value), CHILE_TIME_ZONE), "yyyy-MM-dd'T'HH:mm:ss");
+}
+
 export function formatChileDate(value: string | Date): string {
   return format(toZonedTime(new Date(value), CHILE_TIME_ZONE), "dd-MM-yyyy", { locale: es });
 }
