@@ -14,7 +14,7 @@ export function DashboardCalendar({ events }: { events: EventInput[] }) {
       initialView="dayGridMonth"
       locales={[esLocale]}
       locale="es"
-      timeZone="America/Santiago"
+      timeZone="UTC"
       height="auto"
       events={events}
       headerToolbar={{ left: "prev,next today", center: "title", right: "dayGridMonth,timeGridWeek,timeGridDay" }}
